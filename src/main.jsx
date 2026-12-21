@@ -11,6 +11,7 @@ import App from "./App.jsx";               // fallback o página no encontrada
 import Dashboard from "./Dashboard.jsx";
 import Login from "./Login.jsx";
 import Landing from "./Landing.jsx";
+import Soporte from "./pages/Soporte.jsx";
 import Minecraft from "./Minecraft.jsx";
 import Discord from "./Discord.jsx";
 import Proyectos from "./Proyectos.jsx";
@@ -26,6 +27,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       <ThemeToggle /> {/* ⬅️ BOTÓN GLOBAL DE TEMA */}
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/soporte" element={<Soporte />} />
         <Route path="/login" element={<Login />} />
         <Route path="/panel" element={<Dashboard />} />
         <Route path="/minecraft" element={<Minecraft />} />
