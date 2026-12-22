@@ -1,28 +1,26 @@
 import { Link } from "react-router-dom";
+import { ArrowUpRight, Github, LockKeyhole } from "lucide-react";
 import { projects } from "../../data/projects";
-import { isPending } from "../../data/profile";
+import CursorProjectPreview from "./CursorProjectPreview";
 
 export default function ProjectGrid() {
   return (
-    <div className="pv-grid pv-project-grid">
+    <div className="pv-project-grid">
       {projects.map((project) => (
-        <article className="pv-card" id={`proyecto-${project.id}`} key={project.id}>
-          {isPending(project.screenshot) ? (
-            <div className="pv-placeholder" aria-label="Captura pendiente">{project.screenshot}</div>
-          ) : <img className="pv-screenshot" src={project.screenshot} width="640" height="360" loading="lazy" alt={`Captura de ${project.name}`} />}
-          <div className="pv-project-body">
-            <p className="pv-status" data-status={project.status}>{project.status}</p>
+        <CursorProjectPreview project={project} key={project.id}>
+          <div className="pv-project-heading">
             <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            {project.note && <p>{project.note}</p>}
-            <ul className="pv-stack" aria-label="Tecnologías">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
-            <div className="pv-actions">
-              {project.demo && <a className="pv-button" href={project.demo} target="_blank" rel="noreferrer">Ver demo</a>}
-              {project.github && <a className="pv-button pv-outline" href={project.github} target="_blank" rel="noreferrer">GitHub</a>}
-              {project.privatePath && <Link className="pv-button pv-outline" to={project.privatePath}>Acceso privado</Link>}
-            </div>
+            <span className="pv-status" data-status={project.status}>{project.status}</span>
           </div>
-        </article>
+          <p>{project.description}</p>
+          {project.note && <p className="pv-muted">{project.note}</p>}
+          <ul className="pv-stack" aria-label="Tecnologías">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
+          <div className="pv-actions">
+            {project.demo && <a className="pv-link" href={project.demo} target="_blank" rel="noreferrer">Ver demo <ArrowUpRight size={17} aria-hidden="true" /></a>}
+            {project.github && <a className="pv-link" href={project.github} target="_blank" rel="noreferrer"><Github size={17} aria-hidden="true" /> GitHub</a>}
+            {project.privatePath && <Link className="pv-link" to={project.privatePath}><LockKeyhole size={17} aria-hidden="true" /> Acceso privado</Link>}
+          </div>
+        </CursorProjectPreview>
       ))}
     </div>
   );

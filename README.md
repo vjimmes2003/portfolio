@@ -1,6 +1,6 @@
 # Portfolio — vjimmes2003.uk
 
-Web personal de Víctor Hugo Jiménez Meseguer, levantada en mi propio VPS. Está en proceso de rehacerse con React y TypeScript.
+Web personal de Víctor Hugo Jiménez Meseguer, levantada en mi propio VPS. Rediseño en React y JSX; migración a TypeScript prevista en un paso separado.
 
 ## Panel de servidores Minecraft
 
@@ -37,14 +37,52 @@ según vite.config.js. api.js conserva referencias al dominio de producción: **
 acciones del panel contra los servidores reales** en las pruebas del rediseño.
 No introducir credenciales reales ni iniciar/detener servidores para validar esta fase.
 
-### Datos pendientes (sin inventar)
+### Datos de la fase 2 (actualizados en fase 3)
 
-- src/data/profile.js: sustituir [FOTO], [CV_PDF], [CORREO], [WHATSAPP] y [LLAMADAS].
+- src/data/profile.js: foto, CV y contactos existentes conservados. Revisar únicamente si cambian los datos.
 - WhatsApp y llamadas son números distintos, en formato internacional +34...; los enlaces
   permanecen desactivados hasta completar cada marcador. No usar el número de Bizum.
 - src/data/projects.js: sustituir [CAPTURA:id] por rutas de imágenes reales en public/.
   IAEE y LocalHub tienen demo: null hasta confirmar un despliegue funcional.
 - src/data/services.js: precios, FAQ y servicios.
 - La portada y /proyectos usan el mismo catálogo.
-- Las fuentes definitivas, imágenes optimizadas, Open Graph por ruta y Docker quedan para fase 3.
+- La fase 3 incorpora fuentes locales, Open Graph por ruta y configuración Docker.
 - Antes de mezclar con main: revisión de Víctor y comprobación del login con backend de pruebas.
+
+## Rediseño — fase 3
+
+Inter y Space Grotesk se cargan localmente (WOFF2 latino; licencias SIL OFL en public/fonts).
+No hay dependencias nuevas. El cursor-following preview solo funciona con capturas reales,
+ratón, pantalla de al menos 1000 px y sin preferencia de movimiento reducido; no tapa texto
+ni enlaces y no aparece en /soporte.
+
+Añade las capturas a public/assets/projects/ (crea la carpeta si es necesario), preferiblemente
+WebP 1280x720, y sustituye los marcadores screenshot en src/data/projects.js por rutas
+como /assets/projects/iaee.webp. IAEE y LocalHub tienen demo: null y estado En restauración.
+La foto, el CV y los contactos actuales de src/data/profile.js se conservan.
+
+### Build y vista previa (solo local)
+
+```bash
+npm ci
+npm run build
+npm run preview -- --host 127.0.0.1
+```
+
+El build incluye index.html y soporte/index.html con Open Graph distinto y dos imágenes
+PNG 1200×630. La verificación de vistas previas reales de WhatsApp se reserva para fase 4.
+
+Para probar el contenedor estático de forma aislada en local (opcional):
+
+```bash
+docker compose build
+docker compose up -d
+# http://127.0.0.1:8088
+docker compose down
+```
+
+La imagen no contiene el backend Minecraft. En producción, el Nginx/Cloudflare existente
+debe mantener el enrutado /api al backend actual antes de enviar el resto al nuevo contenedor.
+El contenedor devuelve 503 a /api cuando se prueba solo: evita presentar HTML como respuesta
+de autenticación. No cambiar el proxy de producción hasta que Víctor apruebe fase 4.
+No introducir credenciales reales ni ejecutar operaciones del panel en esta prueba.

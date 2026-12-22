@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import PublicLayout from "./components/portfolio/PublicLayout";
 import ProjectGrid from "./components/portfolio/ProjectGrid";
 import ProfileLinks from "./components/portfolio/ProfileLinks";
@@ -11,39 +12,44 @@ export default function Landing() {
   return (
     <PublicLayout>
       <section className="pv-hero">
-        <div>
-          <p className="pv-eyebrow">{profile.name} · {profile.location}</p>
-          <h1>{profile.headline}</h1>
+        <div className="pv-hero-copy">
+          <p className="pv-eyebrow"><MapPin size={16} aria-hidden="true" /> Jaén, España</p>
+          <h1>{profile.headline.split(" · ").map((part, index) => <span className="pv-headline-line" key={part}>{part}{index === 0 && <span className="pv-highlight">.</span>}</span>)}</h1>
+          <p className="pv-name">{profile.name}</p>
           <p>{profile.summary}</p>
-          <p>{profile.availability}</p>
+          <p className="pv-muted">{profile.availability}</p>
           <div className="pv-actions">
-            <a className="pv-button" href="#proyectos">Ver proyectos</a>
-            <Link className="pv-button pv-outline" to="/soporte">¿Necesitas soporte técnico en Jaén?</Link>
+            <a className="pv-button" href="#proyectos">Ver proyectos <ArrowDown size={18} aria-hidden="true" /></a>
+            <Link className="pv-link" to="/soporte">¿Necesitas soporte técnico en Jaén? <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
           <ProfileLinks />
         </div>
-        <ProfilePhoto />
+        <figure className="pv-portrait">
+          <ProfilePhoto />
+          <figcaption>ASIR · IA y Big Data · Videojuegos y VR</figcaption>
+        </figure>
+      </section>
+      <section className="pv-section" id="proyectos">
+        <div className="pv-section-heading"><h2>Proyectos reales</h2><p>Aplicaciones, herramientas e infraestructura que he construido. Cada ficha indica cómo puedes comprobarla.</p></div>
+        <ProjectGrid />
       </section>
       <section className="pv-section" id="conocimientos">
-        <h2>Conocimientos demostrados</h2>
-        <div className="pv-grid">
-          {skills.map((skill) => <article className="pv-card pv-text-card" key={skill.title}>
+        <div className="pv-section-heading"><h2>Conocimientos demostrados</h2><p>De la programación al despliegue, con proyectos como evidencia.</p></div>
+        <div className="pv-skills">
+          {skills.map((skill) => <article className="pv-skill" key={skill.title}>
             <h3>{skill.title}</h3><p>{skill.detail}</p>
             {skill.projectIds.length > 0 && <ul>{skill.projectIds.map((id) => <li key={id}><a href={`#proyecto-${id}`}>{projects.find((project) => project.id === id).name}</a></li>)}</ul>}
           </article>)}
         </div>
       </section>
-      <section className="pv-section" id="proyectos">
-        <h2>Proyectos</h2>
-        <ProjectGrid />
-      </section>
       <section className="pv-section">
-        <h2>Formación y experiencia</h2>
-        <div className="pv-grid">
-          {[...education, ...experience].map((item) => <article className="pv-card pv-text-card" key={item.title}><h3>{item.title}</h3><p>{item.detail}</p></article>)}
+        <div className="pv-section-heading"><h2>Formación y experiencia</h2></div>
+        <div className="pv-education">
+          <div><h3>Formación</h3><ul>{education.map((item) => <li key={item.title}><strong>{item.title}</strong><span>{item.detail}</span></li>)}</ul></div>
+          <div><h3>Experiencia</h3><ul>{experience.map((item) => <li key={item.title}><strong>{item.title}</strong><span>{item.detail}</span></li>)}</ul></div>
         </div>
       </section>
-      <section className="pv-section" id="contacto"><h2>Contacto</h2><ProfileLinks email /></section>
+      <section className="pv-section pv-contact-section" id="contacto"><h2>Hablemos</h2><p>{profile.availability}</p><ProfileLinks email /></section>
     </PublicLayout>
   );
 }
