@@ -86,3 +86,16 @@ debe mantener el enrutado /api al backend actual antes de enviar el resto al nue
 El contenedor devuelve 503 a /api cuando se prueba solo: evita presentar HTML como respuesta
 de autenticación. No cambiar el proxy de producción hasta que Víctor apruebe fase 4.
 No introducir credenciales reales ni ejecutar operaciones del panel en esta prueba.
+
+## Revisión visual — fase 3.1
+
+La portada utiliza el naranja como llamada principal, un hero con rejilla y retrato integrado,
+una cinta estática de tecnologías y secciones numeradas. CabePDF, QuéLeQueda e IAEE quedan
+destacados; los demás proyectos comparten una cuadrícula bento en escritorio y una cuadrícula
+normal en móvil. El catálogo y sus estados no se modifican.
+
+El revelado de sección es una mejora progresiva: no oculta contenido antes de que JavaScript
+esté disponible, se activa una sola vez por sección y se desactiva con movimiento reducido.
+El cursor preview conserva su zona de imagen y solo se activa en escritorio con capturas reales.
+En /soporte no se introduce ninguna animación ni transición. Los precios, contactos y rutas
+del panel se conservan. No se añaden dependencias.

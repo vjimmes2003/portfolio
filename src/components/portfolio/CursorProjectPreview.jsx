@@ -1,9 +1,10 @@
 import { useRef } from "react";
+import { ImageIcon } from "lucide-react";
 import { isPending } from "../../data/profile";
 
 const motionQuery = "(min-width: 1000px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
-export default function CursorProjectPreview({ project, children }) {
+export default function CursorProjectPreview({ project, children, variant = "" }) {
   const media = useRef(null);
   const hasCapture = !isPending(project.screenshot);
 
@@ -26,7 +27,7 @@ export default function CursorProjectPreview({ project, children }) {
   }
 
   return (
-    <article className="pv-project" id={`proyecto-${project.id}`}
+    <article className={`pv-project ${variant.split(" ").filter(Boolean).map((part) => `pv-${part}`).join(" ")}`} id={`proyecto-${project.id}`}
       onPointerMove={hasCapture ? move : undefined}
       onPointerLeave={reset} onPointerCancel={reset}>
       <div className="pv-project-body">{children}</div>
@@ -43,7 +44,7 @@ export default function CursorProjectPreview({ project, children }) {
             <img src={project.screenshot} alt="" width="640" height="360" loading="lazy" decoding="async" />
           </div>
           <div className="pv-capture-error">Captura no disponible</div>
-        </> : <div className="pv-capture-empty">Captura pendiente</div>}
+        </> : <div className="pv-capture-empty"><ImageIcon size={28} strokeWidth={1.5} aria-hidden="true" /><span>Captura pendiente</span></div>}
       </div>
     </article>
   );

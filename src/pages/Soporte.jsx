@@ -4,6 +4,7 @@ import PublicLayout from "../components/portfolio/PublicLayout";
 import ProfilePhoto from "../components/portfolio/ProfilePhoto";
 import SupportContact from "../components/portfolio/SupportContact";
 import { services, additionalServices, restoration, problems, faqs } from "../data/services";
+import "./../components/portfolio/portfolio-v31.css";
 
 const problemIcons = [Activity, Wifi, Printer, Laptop, ShieldCheck, HardDrive];
 
@@ -32,13 +33,13 @@ export default function Soporte() {
         </div>
         <ul className="pv-secondary-prices">{additionalServices.map((service) => <li key={service.name}><span>{service.name}</span><strong>{service.price}</strong></li>)}</ul>
       </section>
-      <section className="pv-section">
+      <section className="pv-section pv-common-problems">
         <h2>¿Qué problema tienes?</h2>
         <ul className="pv-problems">{problems.map((problem, i) => {const ProblemIcon = problemIcons[i] ?? CircleHelp; return <li key={problem}><ProblemIcon size={28} aria-hidden="true" /><span>{problem}</span></li>;})}</ul>
       </section>
       <section className="pv-section pv-trust"><div><h2>Quién te atiende</h2><p>Soy Víctor, con formación en ASIR e Inteligencia Artificial. Trabajo en tu casa y te explico qué hago.</p><Link className="pv-link" to="/">Conoce mis proyectos <span aria-hidden="true">→</span></Link></div><figure className="pv-trust-portrait"><ProfilePhoto /><figcaption>Víctor Hugo</figcaption></figure><ShieldCheck className="pv-trust-icon" size={56} aria-hidden="true" /></section>
       <section className="pv-section pv-restoration"><Image size={36} aria-hidden="true" /><div><h2>{restoration.name}</h2><p>{restoration.description}</p><p><strong>{restoration.single}</strong> · <strong>{restoration.pack}</strong></p><a className="pv-link" href="#contacto-soporte">Consultar por WhatsApp <span aria-hidden="true">→</span></a></div></section>
-      <section className="pv-section"><h2>Preguntas frecuentes</h2>{faqs.map((faq) => <details className="pv-faq" key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
+      <section className="pv-section pv-faq-section"><h2>Preguntas frecuentes</h2>{faqs.map((faq) => <details className="pv-faq" key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
       <section className="pv-section pv-support-final" id="contacto-soporte"><h2>¿En qué puedo ayudarte?</h2><p>Cuéntame qué le ocurre a tu equipo.</p><SupportContact /></section>
     </PublicLayout>
   );
