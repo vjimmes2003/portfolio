@@ -99,3 +99,16 @@ esté disponible, se activa una sola vez por sección y se desactiva con movimie
 El cursor preview conserva su zona de imagen y solo se activa en escritorio con capturas reales.
 En /soporte no se introduce ninguna animación ni transición. Los precios, contactos y rutas
 del panel se conservan. No se añaden dependencias.
+
+### Fase 3.2 — ficha de producto y retrato con profundidad
+
+El hero de inicio se presenta como ficha profesional con variantes Full Stack, IA y datos y Soporte técnico. Las dos primeras enlazan al correo con un asunto específico; la tercera abre `/soporte`. No hay compra, pago, opiniones, disponibilidad artificial ni seguimiento de visitantes.
+
+El retrato utiliza WebGL propio con un mapa de profundidad artístico de 8 bits, dibujado sobre la silueta de la fotografía real: fondo oscuro, torso intermedio, cabeza y nariz claras. No es una reconstrucción 3D ni un mapa métrico. El cursor modula la profundidad con un desplazamiento máximo de 20 píxeles CSS. En móviles compatibles se puede activar explícitamente el sensor de orientación (requiere HTTPS o contexto local seguro y, en ciertos navegadores, permiso). No hay bucle de render permanente; el lienzo se actualiza al recibir entradas o cambiar el tamaño. Sin WebGL, mapa válido o preferencia de movimiento, queda la fotografía original. No se envían datos de sensores a ningún servidor.
+
+Para actualizar la fotografía sin tocar React:
+1. Sustituye `public/assets/victor-hugo.jpg`.
+2. Sustituye `public/assets/victor-hugo-depth.png` por un mapa de escala de grises **alineado exactamente** con la nueva foto y de sus mismas dimensiones. Blanco = cercano, negro = lejano. No reutilices el mapa anterior con una foto distinta.
+3. Si no tienes todavía el nuevo mapa, elimina el PNG anterior: el retrato se mantiene estático. Comprueba el encuadre y los permisos en escritorio y móvil.
+
+La página de soporte y los archivos protegidos de autenticación y panel quedan sin cambios.

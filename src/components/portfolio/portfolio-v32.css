@@ -1,0 +1,181 @@
+/* Phase 3.2 — home product sheet only. Support and private routes are untouched. */
+.portfolio-v2.pv-professional .pv-product-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 32px 0 22px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--pv-white);
+  color: var(--pv-navy);
+  box-shadow: 0 22px 65px -26px #0009;
+}
+.portfolio-v2 .pv-product-gallery {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 2.4vw, 30px);
+  background: var(--pv-teal);
+  background-image: linear-gradient(90deg, #0f172a10 1px, transparent 1px), linear-gradient(#0f172a10 1px, transparent 1px);
+  background-size: 24px 24px;
+  gap: 12px;
+}
+.portfolio-v2 .pv-depth-stage {
+  position: relative;
+  min-height: 260px;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 10px;
+  background: #c9cdd0;
+  border: 2px solid var(--pv-navy);
+  box-shadow: 6px 6px 0 var(--pv-navy);
+}
+.portfolio-v2 .pv-depth-fallback,
+.portfolio-v2 .pv-depth-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.portfolio-v2 .pv-depth-fallback { object-fit: cover; object-position: center 12%; }
+.portfolio-v2 .pv-depth-canvas { visibility: hidden; pointer-events: none; }
+.portfolio-v2 .pv-depth-stage[data-depth="ready"] .pv-depth-canvas { visibility: visible; }
+.portfolio-v2 .pv-sticker {
+  position: absolute;
+  z-index: 1;
+  max-width: calc(100% - 24px);
+  font: 700 clamp(.76rem, 1.4vw, 1.06rem)/1.15 "Space Grotesk", sans-serif;
+  letter-spacing: -.025em;
+  color: var(--pv-navy);
+  padding: 9px 13px;
+  border: 2px solid var(--pv-navy);
+  box-shadow: 3px 3px 0 var(--pv-navy);
+}
+.portfolio-v2 .pv-sticker-jaen { top: 17px; left: 12px; background: var(--pv-orange); transform: rotate(-5deg); }
+.portfolio-v2 .pv-sticker-ia { bottom: 24px; left: 11px; background: var(--pv-white); transform: rotate(-3deg); }
+.portfolio-v2 .pv-sticker-english { bottom: 18px; right: 12px; background: var(--pv-teal); transform: rotate(4deg); }
+.portfolio-v2 .pv-product-gallery-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.portfolio-v2 .pv-product-gallery-footer :is(a, span) { display: inline-flex; gap: 5px; align-items: center; color: var(--pv-navy); }
+.portfolio-v2 .pv-product-gallery-footer a { min-height: 44px; }
+.portfolio-v2 .pv-tilt-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-weight: 650;
+  font-size: .8rem;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--pv-navy);
+  color: var(--pv-white);
+  border: 1px solid var(--pv-navy);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.portfolio-v2 .pv-tilt-notice { color: var(--pv-navy); font-size: .8rem; }
+.portfolio-v2 .pv-product-details {
+  min-width: 0;
+  padding: clamp(21px, 3.5vw, 44px);
+  --pv-ink: var(--pv-navy);
+  --pv-muted: #384658;
+  --pv-bd: #0f172a30;
+  --pv-accent: var(--pv-navy);
+}
+.portfolio-v2 .pv-product-details h1 {
+  font: 700 clamp(2.4rem, 4.5vw, 3.85rem)/.99 "Space Grotesk", sans-serif;
+  letter-spacing: -.065em;
+  color: var(--pv-navy);
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+.portfolio-v2 .pv-product-role { font: 600 clamp(1.05rem, 1.9vw, 1.38rem)/1.28 "Space Grotesk", sans-serif; color: #295e58; margin-bottom: 20px; }
+.portfolio-v2 .pv-product-availability {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  background: #e8edef;
+  border-left: 5px solid var(--pv-orange);
+  border-radius: 0 9px 9px 0;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+.portfolio-v2 .pv-product-label, .portfolio-v2 .pv-product-variants legend { display: block; font-size: .78rem; font-weight: 700; }
+.portfolio-v2 .pv-product-availability strong { display: block; font: 700 clamp(1.6rem, 3vw, 2.4rem)/1.12 "Space Grotesk", sans-serif; letter-spacing: -.04em; margin: 4px 0; }
+.portfolio-v2 .pv-product-availability p { margin: 0; font-size: .87rem; }
+.portfolio-v2 .pv-product-stock {
+  color: var(--pv-navy);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  font-size: .85rem;
+  font-weight: 750;
+}
+.portfolio-v2 .pv-product-stock svg { color: #16736a; }
+.portfolio-v2 .pv-product-stock small { flex-basis: 100%; font-size: .73rem; font-weight: 500; }
+.portfolio-v2 .pv-product-variants { min-width: 0; border: 0; padding: 0; margin: 0 0 10px; }
+.portfolio-v2 .pv-product-variants legend { margin-bottom: 8px; padding: 0; }
+.portfolio-v2 .pv-product-options { display: flex; flex-wrap: wrap; gap: 7px; }
+.portfolio-v2 .pv-product-option { position: relative; flex: 1 1 auto; }
+.portfolio-v2 .pv-product-option input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.portfolio-v2 .pv-product-option span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid #0f172a55;
+  padding: 7px 12px;
+  font-size: .83rem;
+  font-weight: 650;
+  text-align: center;
+}
+.portfolio-v2 .pv-product-option input:checked + span { background: var(--pv-navy); border-color: var(--pv-navy); color: var(--pv-white); box-shadow: inset 0 -3px 0 var(--pv-orange); }
+.portfolio-v2 .pv-product-option input:focus-visible + span { outline: 3px solid #b65306; outline-offset: 3px; }
+.portfolio-v2 .pv-product-description { font-size: .92rem; color: #29364a; margin: 0 0 16px; }
+.portfolio-v2 .pv-product-actions { display: grid; grid-template-columns: minmax(0,1fr); gap: 9px; margin: 16px 0 20px; }
+.portfolio-v2 .pv-product-actions .pv-product-cta { justify-content: space-between; gap: 10px; text-align: left; }
+.portfolio-v2 .pv-product-actions .pv-outline { border-color: #0f172a66; }
+.portfolio-v2 .pv-product-specs { margin: 0; padding: 0; font-size: .82rem; }
+.portfolio-v2 .pv-product-specs > div { display: grid; grid-template-columns: minmax(85px, .75fr) minmax(0, 2fr); gap: 8px; padding: 8px 0; border-top: 1px solid var(--pv-bd); }
+.portfolio-v2 .pv-product-specs dt { font-weight: 700; }
+.portfolio-v2 .pv-product-specs dd { margin: 0; overflow-wrap: anywhere; }
+.portfolio-v2 .pv-product-social { display: flex; flex-wrap: wrap; gap: 5px 20px; padding-top: 8px; }
+.portfolio-v2 .pv-product-social a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-size: .83rem; font-weight: 650; color: var(--pv-navy); }
+@media (min-width: 600px) {
+  .portfolio-v2 .pv-product-actions { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
+}
+@media (min-width: 850px) {
+  .portfolio-v2.pv-professional .pv-product-hero { grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); }
+  .portfolio-v2 .pv-depth-stage { flex: 1 0 auto; min-height: 470px; aspect-ratio: 5/6; }
+}
+@media (max-width: 599px) {
+  .portfolio-v2.pv-professional .pv-product-hero { margin-top: 18px; border-radius: 13px; }
+  .portfolio-v2 .pv-depth-stage { min-height: 235px; max-height: 310px; }
+  .portfolio-v2 .pv-product-details h1 { font-size: clamp(2.1rem, 9.5vw, 3.4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-v2 .pv-depth-canvas { visibility: hidden !important; }
+  .portfolio-v2 .pv-tilt-toggle { display: none; }
+}

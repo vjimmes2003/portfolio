@@ -1,9 +1,8 @@
-import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, MapPin, GraduationCap, BriefcaseBusiness, BrainCircuit, Code2, Database, Terminal, Server, Gamepad2 } from "lucide-react";
+import { ArrowUpRight, GraduationCap, BriefcaseBusiness, BrainCircuit, Code2, Database, Terminal, Server, Gamepad2 } from "lucide-react";
 import PublicLayout from "./components/portfolio/PublicLayout";
 import ProjectGrid from "./components/portfolio/ProjectGrid";
 import ProfileLinks from "./components/portfolio/ProfileLinks";
-import ProfilePhoto from "./components/portfolio/ProfilePhoto";
+import ProductHero from "./components/portfolio/ProductHero";
 import RevealSection from "./components/portfolio/RevealSection";
 import { profile } from "./data/profile";
 import { projects, skills } from "./data/projects";
@@ -26,31 +25,9 @@ function SectionTitle({ number, title, description, id }) {
 }
 
 export default function Landing() {
-  const [headline, ...subheadline] = profile.headline.split(" · ");
-
   return (
     <PublicLayout>
-      <section className="pv-hero pv-hero-v31">
-        <div className="pv-hero-copy">
-          <p className="pv-eyebrow"><MapPin size={16} aria-hidden="true" /> Jaén, España</p>
-          <p className="pv-name">{profile.name}</p>
-          <h1>
-            <span className="pv-headline-line">{headline}<span className="pv-highlight">.</span></span>
-            <span className="pv-headline-line pv-headline-secondary">{subheadline.join(" · ")}</span>
-          </h1>
-          <p className="pv-hero-summary">{profile.summary}</p>
-          <p className="pv-muted">{profile.availability}</p>
-          <div className="pv-actions pv-hero-actions">
-            <a className="pv-button pv-primary" href="#proyectos">Ver proyectos <ArrowDown size={20} aria-hidden="true" /></a>
-            <Link className="pv-link" to="/soporte">¿Necesitas soporte técnico en Jaén? <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          </div>
-          <ProfileLinks />
-        </div>
-        <figure className="pv-portrait pv-portrait-v31">
-          <div className="pv-portrait-stage"><ProfilePhoto /></div>
-          <figcaption>ASIR · IA y Big Data · Videojuegos y VR</figcaption>
-        </figure>
-      </section>
+      <ProductHero />
 
       <div className="pv-stack-ribbon">
         <span className="pv-stack-label">Mi stack</span>
@@ -60,7 +37,7 @@ export default function Landing() {
       </div>
 
       <RevealSection className="pv-section pv-showcase" id="proyectos" aria-labelledby="pv-proyectos-title">
-        <SectionTitle number="01" id="pv-proyectos-title" title="Proyectos reales" description="Demos, código e infraestructura. Cada proyecto indica cómo puedes comprobarlo y en qué estado se encuentra." />
+        <SectionTitle number="01" id="pv-proyectos-title" title="Productos relacionados" description="Mis proyectos reales: demos, código e infraestructura. Cada proyecto indica cómo puedes comprobarlo y en qué estado se encuentra." />
         <ProjectGrid />
       </RevealSection>
 
